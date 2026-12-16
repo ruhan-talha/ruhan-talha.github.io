@@ -14,6 +14,9 @@
     } else {
       let dismissed = false;
       document.body.classList.add('intro-locked');
+      const safetyTimer = window.setTimeout(function () {
+        dismissIntro();
+      }, 6500);
 
       const onDismissKey = function (event) {
         if (
@@ -30,6 +33,7 @@
       const dismissIntro = function () {
         if (dismissed) return;
         dismissed = true;
+        window.clearTimeout(safetyTimer);
 
         window.removeEventListener('wheel', dismissIntro);
         window.removeEventListener('scroll', dismissIntro);
@@ -74,16 +78,31 @@
   const siteNav = document.querySelector('[data-site-nav]');
 
   if (menuToggle && siteNav) {
+    const closeNav = function () {
+      siteNav.classList.remove('is-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    };
+
     menuToggle.addEventListener('click', function () {
       const open = siteNav.classList.toggle('is-open');
       menuToggle.setAttribute('aria-expanded', String(open));
     });
 
     siteNav.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', function () {
-        siteNav.classList.remove('is-open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
+      link.addEventListener('click', closeNav);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && siteNav.classList.contains('is-open')) {
+        closeNav();
+        menuToggle.focus();
+      }
+    });
+
+    document.addEventListener('click', function (event) {
+      if (siteNav.classList.contains('is-open') && !event.target.closest('.site-header')) {
+        closeNav();
+      }
     });
   }
 
@@ -186,7 +205,8 @@
       const iframe = document.createElement('iframe');
       iframe.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(activeReel.id) + '?autoplay=1&rel=0' + startParam;
       iframe.title = activeReel.title;
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
       iframe.allowFullscreen = true;
 
       cinemaEmbed.innerHTML = '';
@@ -257,7 +277,7 @@
     if (!modal || !modal.classList.contains('is-open')) return;
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
-    if (modalFrame) modalFrame.src = '';
+    if (modalFrame) modalFrame.src = 'about:blank';
     document.body.style.overflow = '';
     if (lastTrigger && typeof lastTrigger.focus === 'function') {
       try {
@@ -294,6 +314,22 @@
   });
 
   // 6. Direct Email Copy Feedback
+  function fallbackCopy(text) {
+    const helper = document.createElement('textarea');
+    helper.value = text;
+    helper.setAttribute('readonly', '');
+    helper.style.position = 'absolute';
+    helper.style.left = '-9999px';
+    document.body.appendChild(helper);
+    helper.select();
+    try {
+      document.execCommand('copy');
+    } catch (e) {
+      // Ignore fallback errors in restricted contexts
+    }
+    document.body.removeChild(helper);
+  }
+
   document.querySelectorAll('[data-copy-email]').forEach(function (btn) {
     let timerId = null;
     btn.addEventListener('click', function () {
@@ -312,31 +348,35 @@
       };
 
       if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-        navigator.clipboard.writeText(email).then(finish).catch(finish);
+        navigator.clipboard
+          .writeText(email)
+          .then(finish)
+          .catch(function () {
+            fallbackCopy(email);
+            finish();
+          });
       } else {
-        const helper = document.createElement('textarea');
-        helper.value = email;
-        helper.setAttribute('readonly', '');
-        helper.style.position = 'absolute';
-        helper.style.left = '-9999px';
-        document.body.appendChild(helper);
-        helper.select();
-        try {
-          document.execCommand('copy');
-        } catch (e) {
-          // Ignore fallback errors in restricted contexts
-        }
-        document.body.removeChild(helper);
+        fallbackCopy(email);
         finish();
       }
     });
   });
 
-  // 7. Contact Form (Netlify Forms on *.netlify.app, clean mailto fallback on GitHub Pages / static hosts / local)
+  // 7. Contact Form (FormSubmit AJAX for static/GitHub Pages hosting with mailto fallback)
   const contactForm = document.getElementById('contact-form');
   const formStatus = document.getElementById('form-status');
 
   if (contactForm && formStatus) {
+    const submitBtn = contactForm.querySelector('.submit-btn');
+
+    const openMailtoFallback = function (name, email, message) {
+      const subject = encodeURIComponent('Portfolio Inquiry from ' + (name || 'Studio / Client'));
+      const body = encodeURIComponent(
+        'Name: ' + (name || 'Not provided') + '\nEmail: ' + email + '\n\nMessage:\n' + message
+      );
+      window.location.href = 'mailto:talhaorakci356@gmail.com?subject=' + subject + '&body=' + body;
+    };
+
     contactForm.addEventListener('submit', function (event) {
       event.preventDefault();
 
@@ -344,42 +384,75 @@
       const name = String(formData.get('name') || '').trim();
       const email = String(formData.get('email') || '').trim();
       const message = String(formData.get('message') || '').trim();
+      const honeypot = String(formData.get('_honey') || '').trim();
+
+      formStatus.className = 'form-status';
 
       if (!email || !message) {
+        formStatus.classList.add('is-error');
         formStatus.textContent = 'Please fill in your email and message.';
         return;
       }
 
-      const isNetlify = window.location.hostname.endsWith('.netlify.app');
-
-      if (!isNetlify) {
-        const subject = encodeURIComponent('Portfolio Inquiry from ' + (name || 'Studio / Client'));
-        const body = encodeURIComponent(
-          'Name: ' + (name || 'Not provided') + '\nEmail: ' + email + '\n\nMessage:\n' + message
-        );
-        window.location.href = 'mailto:talhaorakci356@gmail.com?subject=' + subject + '&body=' + body;
-        formStatus.textContent = 'Opening your email client to send directly to talhaorakci356@gmail.com.';
-        return;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
       }
+      formStatus.textContent = 'Sending message...';
 
-      formStatus.textContent = 'Sending...';
-      const params = new URLSearchParams();
-      formData.forEach(function (val, key) {
-        params.append(key, String(val));
-      });
-
-      fetch('/', {
+      fetch('https://formsubmit.co/ajax/talhaorakci356@gmail.com', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: params.toString()
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify({
+          name: name || 'Portfolio Visitor',
+          email: email,
+          message: message,
+          _subject: 'Portfolio Inquiry from ' + (name || email),
+          _replyto: email,
+          _template: 'table',
+          _honey: honeypot
+        })
       })
         .then(function (res) {
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          contactForm.reset();
-          formStatus.textContent = 'Message received. I will get back to you shortly.';
+          return res
+            .json()
+            .catch(function () {
+              return {};
+            })
+            .then(function (data) {
+              return { ok: res.ok, status: res.status, data: data };
+            });
+        })
+        .then(function (result) {
+          const data = result.data || {};
+          if (result.ok && (data.success === true || data.success === 'true')) {
+            contactForm.reset();
+            formStatus.classList.add('is-success');
+            formStatus.textContent = 'Message sent! I will get back to you shortly.';
+            return;
+          }
+          if (typeof data.message === 'string' && /activat/i.test(data.message)) {
+            formStatus.classList.add('is-error');
+            formStatus.textContent =
+              'Form activation email sent to talhaorakci356@gmail.com. Meanwhile, please email talhaorakci356@gmail.com directly.';
+            return;
+          }
+          throw new Error(data.message || ('HTTP ' + result.status));
         })
         .catch(function () {
-          formStatus.textContent = 'Unable to send online right now — please email talhaorakci356@gmail.com.';
+          formStatus.classList.add('is-error');
+          formStatus.textContent =
+            'Could not send online right now — opening your email client (talhaorakci356@gmail.com).';
+          openMailtoFallback(name, email, message);
+        })
+        .finally(function () {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Send Message';
+          }
         });
     });
   }
