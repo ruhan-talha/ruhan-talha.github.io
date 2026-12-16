@@ -362,7 +362,7 @@
     });
   });
 
-  // 7. Contact Form (FormSubmit AJAX for static/GitHub Pages hosting with mailto fallback)
+  // 7. Contact Form (Web3Forms AJAX for static/GitHub Pages hosting with mailto fallback)
   const contactForm = document.getElementById('contact-form');
   const formStatus = document.getElementById('form-status');
 
@@ -384,7 +384,6 @@
       const name = String(formData.get('name') || '').trim();
       const email = String(formData.get('email') || '').trim();
       const message = String(formData.get('message') || '').trim();
-      const honeypot = String(formData.get('_honey') || '').trim();
 
       formStatus.className = 'form-status';
 
@@ -400,20 +399,21 @@
       }
       formStatus.textContent = 'Sending message...';
 
-      fetch('https://formsubmit.co/ajax/talhaorakci356@gmail.com', {
+      fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json'
         },
         body: JSON.stringify({
+          access_key: '4f309d46-3ccd-4e36-9254-948b98972e2c',
+          from_name: 'Talha Orakci Portfolio',
+          subject: 'Portfolio Inquiry from ' + (name || email),
           name: name || 'Portfolio Visitor',
           email: email,
+          replyto: email,
           message: message,
-          _subject: 'Portfolio Inquiry from ' + (name || email),
-          _replyto: email,
-          _template: 'table',
-          _honey: honeypot
+          botcheck: Boolean(formData.get('botcheck'))
         })
       })
         .then(function (res) {
@@ -428,16 +428,10 @@
         })
         .then(function (result) {
           const data = result.data || {};
-          if (result.ok && (data.success === true || data.success === 'true')) {
+          if (result.ok && data.success === true) {
             contactForm.reset();
             formStatus.classList.add('is-success');
             formStatus.textContent = 'Message sent! I will get back to you shortly.';
-            return;
-          }
-          if (typeof data.message === 'string' && /activat/i.test(data.message)) {
-            formStatus.classList.add('is-error');
-            formStatus.textContent =
-              'Form activation email sent to talhaorakci356@gmail.com. Meanwhile, please email talhaorakci356@gmail.com directly.';
             return;
           }
           throw new Error(data.message || ('HTTP ' + result.status));
