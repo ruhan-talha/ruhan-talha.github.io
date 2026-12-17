@@ -34,7 +34,7 @@
       playsinline
       preload="auto"
     ></video>
-    <span class="intro-hint">Click or scroll to enter</span>
+    <span class="intro-hint" data-i18n="intro.hint">Click or scroll to enter</span>
   </div>
 
   <header class="site-header">
@@ -56,13 +56,18 @@
 
       <div class="header-right">
         <nav class="site-nav" id="site-nav" data-site-nav aria-label="Primary">
-          <a href="#screening" class="nav-link">Showreel</a>
-          <a href="#works" class="nav-link">Works</a>
-          <a href="#capabilities" class="nav-link">Pipeline</a>
-          <a href="#about" class="nav-link">About</a>
+          <a href="#screening" class="nav-link" data-i18n="nav.showreel">Showreel</a>
+          <a href="#works" class="nav-link" data-i18n="nav.works">Works</a>
+          <a href="#capabilities" class="nav-link" data-i18n="nav.pipeline">Pipeline</a>
+          <a href="#about" class="nav-link" data-i18n="nav.about">About</a>
         </nav>
 
-        <a href="#contact" class="header-cta">Contact</a>
+        <div class="lang-switch" role="group" aria-label="Language switcher" data-i18n-aria="lang.switcherAria">
+          <button type="button" class="lang-btn is-active" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang-btn="tr" aria-pressed="false">TR</button>
+        </div>
+
+        <a href="#contact" class="header-cta" data-i18n="nav.contact">Contact</a>
 
         <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
@@ -78,16 +83,16 @@
     <section id="screening" class="hero-section">
       <div class="container">
         <div class="hero-intro">
-          <h1 class="hero-title">
+          <h1 class="hero-title" data-i18n-html="hero.title">
             Character Rigging<br>&amp; Game Animation.
           </h1>
 
           <div class="hero-aside">
             <p class="status-line">
               <span class="status-dot" aria-hidden="true"></span>
-              Available &middot; Full-time &amp; Remote &middot; GMT+3
+              <span data-i18n="hero.status">Available &middot; Full-time &amp; Remote &middot; GMT+3</span>
             </p>
-            <p class="hero-pitch">
+            <p class="hero-pitch" data-i18n="hero.pitch">
               Blender 5.0 rigs and real-time gameplay animation for Unity and Unreal Engine &mdash; 100+ characters rigged, 1,000+ clips shipped.
             </p>
             <div class="hero-actions">
@@ -96,12 +101,14 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 class="pill-btn"
+                data-cv-link
+                data-i18n="hero.openCv"
               >
                 Open CV (PDF) &nearr;
               </a>
               <span class="email-inline">
                 <a href="mailto:talhaorakci356@gmail.com" class="email-link">talhaorakci356@gmail.com</a>
-                <button type="button" class="copy-btn" data-copy-email="talhaorakci356@gmail.com">Copy</button>
+                <button type="button" class="copy-btn" data-copy-email="talhaorakci356@gmail.com" data-i18n="common.copy">Copy</button>
               </span>
             </div>
           </div>
@@ -113,6 +120,7 @@
               type="button"
               class="seg-btn is-active"
               data-reel-tab
+              data-reel-key="showreel2026"
               data-yt-id="9IwFGqBx01w"
               data-title="2026 Showreel"
               data-yt-url="https://youtu.be/9IwFGqBx01w"
@@ -120,6 +128,7 @@
               data-pipeline="Blender 5.0 · Unity · Unreal"
               data-note="Full 2026 highlight reel across character rigging and gameplay cycles"
               aria-pressed="true"
+              data-i18n="reels.tab.showreel2026"
             >
               2026 Showreel
             </button>
@@ -127,6 +136,7 @@
               type="button"
               class="seg-btn"
               data-reel-tab
+              data-reel-key="rigging"
               data-yt-id="JNmjIUUsrg8"
               data-start="5"
               data-title="Rig Showreel"
@@ -135,6 +145,7 @@
               data-pipeline="Blender · Custom Rig · IK/FK"
               data-note="Deform bone hierarchy, limb IK/FK switching, extreme pose stress tests"
               aria-pressed="false"
+              data-i18n="reels.tab.rigging"
             >
               Rigging
             </button>
@@ -142,6 +153,7 @@
               type="button"
               class="seg-btn"
               data-reel-tab
+              data-reel-key="facial"
               data-yt-id="GHMsQUZSYgo"
               data-start="2"
               data-title="Face Rig Panel Showreel"
@@ -150,6 +162,7 @@
               data-pipeline="Blender · Python UI · Expressions"
               data-note="Animator-friendly facial control board and clean expression deformation"
               aria-pressed="false"
+              data-i18n="reels.tab.facial"
             >
               Facial UI
             </button>
@@ -157,6 +170,7 @@
               type="button"
               class="seg-btn"
               data-reel-tab
+              data-reel-key="animation"
               data-yt-id="CG-0lTGHlAk"
               data-title="Animation Showreel"
               data-yt-url="https://youtu.be/CG-0lTGHlAk"
@@ -164,6 +178,7 @@
               data-pipeline="Blender · Unity · Game-Ready"
               data-note="Weight, anticipation, hit-impact readability, and seamless game loops"
               aria-pressed="false"
+              data-i18n="reels.tab.animation"
             >
               Animation
             </button>
@@ -188,7 +203,7 @@
               <svg width="13" height="14" viewBox="0 0 13 14" fill="currentColor">
                 <polygon points="1,1 12,7 1,13" />
               </svg>
-              <span>Play Reel</span>
+              <span data-i18n="reels.play">Play Reel</span>
             </span>
           </button>
           <div id="cinema-embed" class="cinema-embed" hidden></div>
@@ -196,15 +211,15 @@
 
         <div class="spec-bar" aria-live="polite">
           <div class="spec-cell">
-            <span class="spec-label">Scope</span>
+            <span class="spec-label" data-i18n="spec.scope">Scope</span>
             <span id="spec-scope" class="spec-val">Rigging, Deformation &amp; Game Animation</span>
           </div>
           <div class="spec-cell">
-            <span class="spec-label">Pipeline</span>
+            <span class="spec-label" data-i18n="spec.pipeline">Pipeline</span>
             <span id="spec-pipeline" class="spec-val">Blender 5.0 &middot; Unity &middot; Unreal</span>
           </div>
           <div class="spec-cell">
-            <span class="spec-label">Note</span>
+            <span class="spec-label" data-i18n="spec.note">Note</span>
             <span id="spec-note" class="spec-val">Full 2026 highlight reel across character rigging and gameplay cycles</span>
           </div>
           <div class="spec-cell">
@@ -219,19 +234,19 @@
       <div class="container">
         <div class="section-head-row">
           <div>
-            <h2 class="section-heading">Selected Works</h2>
-            <p class="section-sub">Eight game-ready reels separated clearly by rigging and animation ownership.</p>
+            <h2 class="section-heading" data-i18n="works.heading">Selected Works</h2>
+            <p class="section-sub" data-i18n="works.sub">Eight game-ready reels separated clearly by rigging and animation ownership.</p>
           </div>
 
           <div class="segmented" role="group" aria-label="Filter selected works">
             <button type="button" class="seg-btn is-active" data-filter="all" aria-pressed="true">
-              All <span class="seg-count">8</span>
+              <span data-i18n="works.filter.all">All</span> <span class="seg-count">8</span>
             </button>
             <button type="button" class="seg-btn" data-filter="rigging" aria-pressed="false">
-              Rigging <span class="seg-count">4</span>
+              <span data-i18n="works.filter.rigging">Rigging</span> <span class="seg-count">4</span>
             </button>
             <button type="button" class="seg-btn" data-filter="animation" aria-pressed="false">
-              Animation <span class="seg-count">5</span>
+              <span data-i18n="works.filter.animation">Animation</span> <span class="seg-count">5</span>
             </button>
           </div>
         </div>
@@ -242,6 +257,7 @@
               type="button"
               class="work-thumb"
               data-open-modal
+              data-work-key="item1"
               data-yt-id="9IwFGqBx01w"
               data-title="2026 Showreel"
               data-note="Full 2026 highlight reel — custom character rigging, deformation &amp; game animation."
@@ -262,10 +278,10 @@
             </button>
             <div class="work-meta">
               <div class="work-top">
-                <h3 class="work-title">2026 Showreel</h3>
-                <span class="work-stack">Blender &middot; Unity &middot; Unreal</span>
+                <h3 class="work-title" data-i18n="works.item1.title">2026 Showreel</h3>
+                <span class="work-stack" data-i18n="works.item1.stack">Blender &middot; Unity &middot; Unreal</span>
               </div>
-              <p class="work-ownership">Combined reel covering custom skeletal setups, facial controls, and engine-ready game cycles.</p>
+              <p class="work-ownership" data-i18n="works.item1.desc">Combined reel covering custom skeletal setups, facial controls, and engine-ready game cycles.</p>
             </div>
           </article>
 
@@ -274,6 +290,7 @@
               type="button"
               class="work-thumb"
               data-open-modal
+              data-work-key="item2"
               data-yt-id="CG-0lTGHlAk"
               data-title="Animation Showreel"
               data-note="Keyframed melee combat, locomotion transitions, and weight-driven game cycles."
@@ -294,10 +311,10 @@
             </button>
             <div class="work-meta">
               <div class="work-top">
-                <h3 class="work-title">Animation Showreel</h3>
-                <span class="work-stack">Blender &middot; Combat &amp; Locomotion</span>
+                <h3 class="work-title" data-i18n="works.item2.title">Animation Showreel</h3>
+                <span class="work-stack" data-i18n="works.item2.stack">Blender &middot; Combat &amp; Locomotion</span>
               </div>
-              <p class="work-ownership">Hand-keyed character movement, attack anticipation, hit impacts, and clean gameplay loops.</p>
+              <p class="work-ownership" data-i18n="works.item2.desc">Hand-keyed character movement, attack anticipation, hit impacts, and clean gameplay loops.</p>
             </div>
           </article>
 
@@ -306,6 +323,7 @@
               type="button"
               class="work-thumb"
               data-open-modal
+              data-work-key="item3"
               data-yt-id="JNmjIUUsrg8"
               data-start="5"
               data-title="Rig Showreel"
@@ -327,10 +345,10 @@
             </button>
             <div class="work-meta">
               <div class="work-top">
-                <h3 class="work-title">Rig Showreel</h3>
-                <span class="work-stack">Blender &middot; Custom Rig &amp; IK/FK</span>
+                <h3 class="work-title" data-i18n="works.item3.title">Rig Showreel</h3>
+                <span class="work-stack" data-i18n="works.item3.stack">Blender &middot; Custom Rig &amp; IK/FK</span>
               </div>
-              <p class="work-ownership">Full skeletal control rig, seamless IK/FK snapping, and range-of-motion deformation tests.</p>
+              <p class="work-ownership" data-i18n="works.item3.desc">Full skeletal control rig, seamless IK/FK snapping, and range-of-motion deformation tests.</p>
             </div>
           </article>
 
@@ -339,6 +357,7 @@
               type="button"
               class="work-thumb"
               data-open-modal
+              data-work-key="item4"
               data-yt-id="R-NGcHxzsRY"
               data-title="Venom Rig"
               data-note="Creature anatomy rig focused on shoulder mass, jaw articulation, and weight painting."
@@ -359,10 +378,10 @@
             </button>
             <div class="work-meta">
               <div class="work-top">
-                <h3 class="work-title">Venom Rig</h3>
-                <span class="work-stack">Blender &middot; Creature Rig</span>
+                <h3 class="work-title" data-i18n="works.item4.title">Venom Rig</h3>
+                <span class="work-stack" data-i18n="works.item4.stack">Blender &middot; Creature Rig</span>
               </div>
-              <p class="work-ownership">Non-humanoid torso, shoulder, and jaw rigging engineered for heavy muscular deformation.</p>
+              <p class="work-ownership" data-i18n="works.item4.desc">Non-humanoid torso, shoulder, and jaw rigging engineered for heavy muscular deformation.</p>
             </div>
           </article>
 
@@ -371,6 +390,7 @@
               type="button"
               class="work-thumb"
               data-open-modal
+              data-work-key="item5"
               data-yt-id="GHMsQUZSYgo"
               data-start="2"
               data-title="Face Rig Panel Showreel"
@@ -392,10 +412,10 @@
             </button>
             <div class="work-meta">
               <div class="work-top">
-                <h3 class="work-title">Face Rig Panel Showreel</h3>
-                <span class="work-stack">Blender &middot; Facial UI</span>
+                <h3 class="work-title" data-i18n="works.item5.title">Face Rig Panel Showreel</h3>
+                <span class="work-stack" data-i18n="works.item5.stack">Blender &middot; Facial UI</span>
               </div>
-              <p class="work-ownership">Custom Python facial control board driving blendshape expressions and eyelid/lip deformation.</p>
+              <p class="work-ownership" data-i18n="works.item5.desc">Custom Python facial control board driving blendshape expressions and eyelid/lip deformation.</p>
             </div>
           </article>
 
@@ -404,6 +424,7 @@
               type="button"
               class="work-thumb"
               data-open-modal
+              data-work-key="item6"
               data-yt-id="J2qwgcZgoEM"
               data-title="FPS Character Showreel"
               data-note="First-person weapon handling, equip/reload timing, and camera-space readability."
@@ -424,10 +445,10 @@
             </button>
             <div class="work-meta">
               <div class="work-top">
-                <h3 class="work-title">FPS Character Showreel</h3>
-                <span class="work-stack">Blender &middot; First-Person</span>
+                <h3 class="work-title" data-i18n="works.item6.title">FPS Character Showreel</h3>
+                <span class="work-stack" data-i18n="works.item6.stack">Blender &middot; First-Person</span>
               </div>
-              <p class="work-ownership">First-person weapon rig transitions, snappy reload beats, and tactical idle/fire sets.</p>
+              <p class="work-ownership" data-i18n="works.item6.desc">First-person weapon rig transitions, snappy reload beats, and tactical idle/fire sets.</p>
             </div>
           </article>
 
@@ -436,6 +457,7 @@
               type="button"
               class="work-thumb"
               data-open-modal
+              data-work-key="item7"
               data-yt-id="Fz2-pz4PJeQ"
               data-title="Mobile Game Goblin — Unity"
               data-note="Mobile-budget creature animation clips rigged in Blender and verified in Unity."
@@ -456,10 +478,10 @@
             </button>
             <div class="work-meta">
               <div class="work-top">
-                <h3 class="work-title">Mobile Game Goblin &mdash; Unity</h3>
-                <span class="work-stack">Blender &middot; Unity</span>
+                <h3 class="work-title" data-i18n="works.item7.title">Mobile Game Goblin &mdash; Unity</h3>
+                <span class="work-stack" data-i18n="works.item7.stack">Blender &middot; Unity</span>
               </div>
-              <p class="work-ownership">Complete creature idle, sprint, and attack set authored in Blender and validated in Unity.</p>
+              <p class="work-ownership" data-i18n="works.item7.desc">Complete creature idle, sprint, and attack set authored in Blender and validated in Unity.</p>
             </div>
           </article>
 
@@ -468,6 +490,7 @@
               type="button"
               class="work-thumb"
               data-open-modal
+              data-work-key="item8"
               data-yt-id="LPItnwBAD7U"
               data-title="Mobile Game Golem — Unity"
               data-note="Heavy boss locomotion, ground slams, and engine state transitions in Unity."
@@ -488,10 +511,10 @@
             </button>
             <div class="work-meta">
               <div class="work-top">
-                <h3 class="work-title">Mobile Game Golem &mdash; Unity</h3>
-                <span class="work-stack">Blender &middot; Unity &middot; Combat</span>
+                <h3 class="work-title" data-i18n="works.item8.title">Mobile Game Golem &mdash; Unity</h3>
+                <span class="work-stack" data-i18n="works.item8.stack">Blender &middot; Unity &middot; Combat</span>
               </div>
-              <p class="work-ownership">Heavy boss timing, impact follow-through, and clean FBX export tested live inside Unity.</p>
+              <p class="work-ownership" data-i18n="works.item8.desc">Heavy boss timing, impact follow-through, and clean FBX export tested live inside Unity.</p>
             </div>
           </article>
         </div>
@@ -503,8 +526,8 @@
       <div class="container">
         <div class="section-head-row">
           <div>
-            <h2 class="section-heading">Rigging &amp; Animation</h2>
-            <p class="section-sub">
+            <h2 class="section-heading" data-i18n="cap.heading">Rigging &amp; Animation</h2>
+            <p class="section-sub" data-i18n="cap.sub">
               Equal production depth across character rigging and real-time gameplay animation &mdash; engineered to work seamlessly together in Unity and Unreal Engine.
             </p>
           </div>
@@ -513,29 +536,29 @@
         <div class="pillars-grid">
           <article class="pillar-card">
             <div class="pillar-head">
-              <p class="pillar-eyebrow">01 &middot; Character Rigging</p>
-              <h3 class="pillar-title">Character Rigging</h3>
-              <p class="pillar-lead">
+              <p class="pillar-eyebrow" data-i18n="cap.p1.eyebrow">01 &middot; Character Rigging</p>
+              <h3 class="pillar-title" data-i18n="cap.p1.title">Character Rigging</h3>
+              <p class="pillar-lead" data-i18n="cap.p1.lead">
                 Animator-first skeletal setups engineered for clean deformation, fast iteration, and strict game-engine bone budgets.
               </p>
             </div>
 
             <div class="pillar-list">
               <div class="pillar-item">
-                <h4 class="pillar-item-title">Biped &amp; Creature Skeletons</h4>
-                <p class="pillar-item-desc">Humanoids, quadrupeds, and creatures built with clean DEF / ORG / CTRL deform hierarchies.</p>
+                <h4 class="pillar-item-title" data-i18n="cap.p1.i1.title">Biped &amp; Creature Skeletons</h4>
+                <p class="pillar-item-desc" data-i18n="cap.p1.i1.desc">Humanoids, quadrupeds, and creatures built with clean DEF / ORG / CTRL deform hierarchies.</p>
               </div>
               <div class="pillar-item">
-                <h4 class="pillar-item-title">IK/FK &amp; Constraint Systems</h4>
-                <p class="pillar-item-desc">Seamless limb switching, space switching, twist/bendy bones, and intuitive N-Panel controls.</p>
+                <h4 class="pillar-item-title" data-i18n="cap.p1.i2.title">IK/FK &amp; Constraint Systems</h4>
+                <p class="pillar-item-desc" data-i18n="cap.p1.i2.desc">Seamless limb switching, space switching, twist/bendy bones, and intuitive N-Panel controls.</p>
               </div>
               <div class="pillar-item">
-                <h4 class="pillar-item-title">Facial Rigging &amp; Custom UI</h4>
-                <p class="pillar-item-desc">Expressive blendshapes, eyelid/jaw mechanics, and dedicated Blender facial picker panels.</p>
+                <h4 class="pillar-item-title" data-i18n="cap.p1.i3.title">Facial Rigging &amp; Custom UI</h4>
+                <p class="pillar-item-desc" data-i18n="cap.p1.i3.desc">Expressive blendshapes, eyelid/jaw mechanics, and dedicated Blender facial picker panels.</p>
               </div>
               <div class="pillar-item">
-                <h4 class="pillar-item-title">Precision Weight Painting</h4>
-                <p class="pillar-item-desc">Clean joint roll-offs and muscle-preserving skinning stress-tested under extreme poses.</p>
+                <h4 class="pillar-item-title" data-i18n="cap.p1.i4.title">Precision Weight Painting</h4>
+                <p class="pillar-item-desc" data-i18n="cap.p1.i4.desc">Clean joint roll-offs and muscle-preserving skinning stress-tested under extreme poses.</p>
               </div>
             </div>
 
@@ -549,34 +572,34 @@
 
           <article class="pillar-card">
             <div class="pillar-head">
-              <p class="pillar-eyebrow">02 &middot; Game Animation</p>
-              <h3 class="pillar-title">Game Animation</h3>
-              <p class="pillar-lead">
+              <p class="pillar-eyebrow" data-i18n="cap.p2.eyebrow">02 &middot; Game Animation</p>
+              <h3 class="pillar-title" data-i18n="cap.p2.title">Game Animation</h3>
+              <p class="pillar-lead" data-i18n="cap.p2.lead">
                 Weight-driven character motion crafted for crisp gameplay feel, silhouette clarity, and seamless in-engine transitions.
               </p>
             </div>
 
             <div class="pillar-list">
               <div class="pillar-item">
-                <h4 class="pillar-item-title">Combat &amp; Melee Sets</h4>
-                <p class="pillar-item-desc">Snappy anticipation, readable hit-frames, impact weight, hit-reacts, and clean recovery windows.</p>
+                <h4 class="pillar-item-title" data-i18n="cap.p2.i1.title">Combat &amp; Melee Sets</h4>
+                <p class="pillar-item-desc" data-i18n="cap.p2.i1.desc">Snappy anticipation, readable hit-frames, impact weight, hit-reacts, and clean recovery windows.</p>
               </div>
               <div class="pillar-item">
-                <h4 class="pillar-item-title">Locomotion &amp; State Loops</h4>
-                <p class="pillar-item-desc">Seamless Idle, Walk, Run, Sprint, turns, starts/stops, and root-motion polish with zero foot sliding.</p>
+                <h4 class="pillar-item-title" data-i18n="cap.p2.i2.title">Locomotion &amp; State Loops</h4>
+                <p class="pillar-item-desc" data-i18n="cap.p2.i2.desc">Seamless Idle, Walk, Run, Sprint, turns, starts/stops, and root-motion polish with zero foot sliding.</p>
               </div>
               <div class="pillar-item">
-                <h4 class="pillar-item-title">First-Person &amp; Weapon Sets</h4>
-                <p class="pillar-item-desc">Tactical FPS weapon handling, snappy reload beats, recoil/follow-through, and camera-space clarity.</p>
+                <h4 class="pillar-item-title" data-i18n="cap.p2.i3.title">First-Person &amp; Weapon Sets</h4>
+                <p class="pillar-item-desc" data-i18n="cap.p2.i3.desc">Tactical FPS weapon handling, snappy reload beats, recoil/follow-through, and camera-space clarity.</p>
               </div>
               <div class="pillar-item">
-                <h4 class="pillar-item-title">Mocap Cleanup &amp; Engine QA</h4>
-                <p class="pillar-item-desc">Rokoko &amp; Mixamo retargeting, hand-keyed polish, and live transition verification in Unity &amp; Unreal.</p>
+                <h4 class="pillar-item-title" data-i18n="cap.p2.i4.title">Mocap Cleanup &amp; Engine QA</h4>
+                <p class="pillar-item-desc" data-i18n="cap.p2.i4.desc">Rokoko &amp; Mixamo retargeting, hand-keyed polish, and live transition verification in Unity &amp; Unreal.</p>
               </div>
             </div>
 
             <div class="spec-pills">
-              <span class="spec-pill">1,000+ Clips Shipped</span>
+              <span class="spec-pill" data-i18n="cap.p2.pill1">1,000+ Clips Shipped</span>
               <span class="spec-pill">Root Motion</span>
               <span class="spec-pill">Unity / UE5</span>
               <span class="spec-pill">Rokoko &amp; Mixamo</span>
@@ -586,9 +609,9 @@
 
         <div class="tooling-strip">
           <div class="tooling-strip-copy">
-            <p class="tooling-caption">Custom Pipeline Tool &middot; Blender 5.0 bpy</p>
+            <p class="tooling-caption" data-i18n="cap.tool.caption">Custom Pipeline Tool &middot; Blender 5.0 bpy</p>
             <h3 class="tooling-strip-title">Unity Body Auto-Rigger Pro</h3>
-            <p class="tooling-strip-desc">
+            <p class="tooling-strip-desc" data-i18n="cap.tool.desc">
               Custom Python add-on bridging both disciplines &mdash; faster rig rebuilds and clean deform-only exports ready to animate.
             </p>
           </div>
@@ -608,34 +631,36 @@
         <div class="metrics-strip">
           <div>
             <span class="metric-value">7+</span>
-            <span class="metric-label">Years in 3D Production</span>
+            <span class="metric-label" data-i18n="about.m1">Years in 3D Production</span>
           </div>
           <div>
             <span class="metric-value">100+</span>
-            <span class="metric-label">Characters Rigged</span>
+            <span class="metric-label" data-i18n="about.m2">Characters Rigged</span>
           </div>
           <div>
             <span class="metric-value">1,000+</span>
-            <span class="metric-label">Game Animations Shipped</span>
+            <span class="metric-label" data-i18n="about.m3">Game Animations Shipped</span>
           </div>
           <div>
             <span class="metric-value">50+</span>
-            <span class="metric-label">Delivered Client Projects</span>
+            <span class="metric-label" data-i18n="about.m4">Delivered Client Projects</span>
           </div>
         </div>
 
         <div class="section-head-row">
           <div>
-            <h2 class="section-heading">Experience</h2>
-            <p class="section-sub">Studio production, remote game pipelines, and independent rigging deliveries.</p>
+            <h2 class="section-heading" data-i18n="about.expHeading">Experience</h2>
+            <p class="section-sub" data-i18n="about.expSub">Studio production, remote game pipelines, and independent rigging deliveries.</p>
           </div>
           <a
             href="cv/Talha_Orakci_3D_Animator_CV_EN_Final.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
+            download="Talha_Orakci_3D_Animator_CV_EN_Final.pdf"
             class="pill-btn"
+            data-cv-link
+            data-cv-download
+            data-i18n="about.downloadCv"
           >
-            Download CV (PDF) &nearr;
+            Download CV (PDF) &darr;
           </a>
         </div>
 
@@ -643,76 +668,76 @@
           <div class="exp-row">
             <div>
               <h3 class="exp-studio">Syvora Media</h3>
-              <p class="exp-role">3D Generalist Lead &amp; Animation Director</p>
+              <p class="exp-role" data-i18n="about.exp1.role">3D Generalist Lead &amp; Animation Director</p>
             </div>
-            <p class="exp-impact">
+            <p class="exp-impact" data-i18n="about.exp1.impact">
               Led a 4-person artist and editing team across 4 commercial brand campaigns, overseeing modeling, rigging, animation QA, and final delivery schedules.
             </p>
-            <div class="exp-dates">Jan 2025 &ndash; Jun 2025</div>
+            <div class="exp-dates" data-i18n="about.exp1.dates">Jan 2025 &ndash; Jun 2025</div>
           </div>
 
           <div class="exp-row">
             <div>
               <h3 class="exp-studio">Vision4Fun &mdash; Ring Knight</h3>
-              <p class="exp-role">3D Game Animator &amp; Character Rigger (Remote)</p>
+              <p class="exp-role" data-i18n="about.exp2.role">3D Game Animator &amp; Character Rigger (Remote)</p>
             </div>
-            <p class="exp-impact">
+            <p class="exp-impact" data-i18n="about.exp2.impact">
               Rigged and animated 100+ characters (bipeds, animals, creatures), delivering 1,000+ mobile-optimized game clips (10+ per character) with IK/FK and shape keys.
             </p>
-            <div class="exp-dates">May 2023 &ndash; Dec 2024</div>
+            <div class="exp-dates" data-i18n="about.exp2.dates">May 2023 &ndash; Dec 2024</div>
           </div>
 
           <div class="exp-row">
             <div>
-              <h3 class="exp-studio">Ministry of Agriculture &amp; Forestry</h3>
-              <p class="exp-role">Character Rigger &mdash; Ormanın Dostları</p>
+              <h3 class="exp-studio" data-i18n="about.exp3.studio">Ministry of Agriculture &amp; Forestry</h3>
+              <p class="exp-role" data-i18n="about.exp3.role">Character Rigger &mdash; Ormanın Dostları</p>
             </div>
-            <p class="exp-impact">
+            <p class="exp-impact" data-i18n="about.exp3.impact">
               Rigged 12 characters (4 main, 8 supporting) in Blender for an 8-episode animated series with clean deformation and facial/body controls.
             </p>
-            <div class="exp-dates">Jan 2023 &ndash; Jun 2023</div>
+            <div class="exp-dates" data-i18n="about.exp3.dates">Jan 2023 &ndash; Jun 2023</div>
           </div>
 
           <div class="exp-row">
             <div>
-              <h3 class="exp-studio">Global &amp; Local Clients</h3>
-              <p class="exp-role">Freelance 3D Animator &amp; Character Rigger</p>
+              <h3 class="exp-studio" data-i18n="about.exp4.studio">Global &amp; Local Clients</h3>
+              <p class="exp-role" data-i18n="about.exp4.role">Freelance 3D Animator &amp; Character Rigger</p>
             </div>
-            <p class="exp-impact">
+            <p class="exp-impact" data-i18n="about.exp4.impact">
               50+ delivered character, weapon, and combat animation packs for Unity and Unreal Engine 4/5 alongside promotional trailers and 3D product renders.
             </p>
-            <div class="exp-dates">Aug 2019 &ndash; Present</div>
+            <div class="exp-dates" data-i18n="about.exp4.dates">Aug 2019 &ndash; Present</div>
           </div>
         </div>
 
         <div class="stack-grid">
           <div class="stack-col">
-            <h3 class="stack-heading">Core 3D &amp; Rigging</h3>
+            <h3 class="stack-heading" data-i18n="about.s1.heading">Core 3D &amp; Rigging</h3>
             <ul class="stack-list">
-              <li>Blender 5.0 / 3.6 (Primary)</li>
-              <li>Python bpy Rig Tooling</li>
-              <li>Custom Facial UI Panels</li>
-              <li>IK/FK &amp; Weight Painting</li>
+              <li data-i18n="about.s1.i1">Blender 5.0 / 3.6 (Primary)</li>
+              <li data-i18n="about.s1.i2">Python bpy Rig Tooling</li>
+              <li data-i18n="about.s1.i3">Custom Facial UI Panels</li>
+              <li data-i18n="about.s1.i4">IK/FK &amp; Weight Painting</li>
             </ul>
           </div>
 
           <div class="stack-col">
-            <h3 class="stack-heading">Engines &amp; Mocap</h3>
+            <h3 class="stack-heading" data-i18n="about.s2.heading">Engines &amp; Mocap</h3>
             <ul class="stack-list">
               <li>Unity (Humanoid &amp; Generic FBX)</li>
               <li>Unreal Engine 4 / 5</li>
               <li>Roblox Studio (R15 &amp; Skinned Mesh)</li>
-              <li>Rokoko &amp; Mixamo Cleanup</li>
+              <li data-i18n="about.s2.i4">Rokoko &amp; Mixamo Cleanup</li>
             </ul>
           </div>
 
           <div class="stack-col">
-            <h3 class="stack-heading">Post-Production &amp; Languages</h3>
+            <h3 class="stack-heading" data-i18n="about.s3.heading">Post-Production &amp; Languages</h3>
             <ul class="stack-list">
               <li>Photoshop &amp; After Effects</li>
               <li>Premiere Pro &amp; CapCut</li>
-              <li>Turkish (Native &middot; C2)</li>
-              <li>English (Professional &middot; C1)</li>
+              <li data-i18n="about.s3.i3">Turkish (Native &middot; C2)</li>
+              <li data-i18n="about.s3.i4">English (Professional &middot; C1)</li>
             </ul>
           </div>
         </div>
@@ -724,21 +749,21 @@
       <div class="container">
         <div class="contact-split">
           <div>
-            <h2 class="section-heading">Let&apos;s work together.</h2>
-            <p class="contact-lead">
+            <h2 class="section-heading" data-i18n="contact.heading">Let&apos;s work together.</h2>
+            <p class="contact-lead" data-i18n="contact.lead">
               Open to full-time roles and remote studio contracts &mdash; based in Konya, Türkiye (GMT+3). Reach out directly by email or leave project details in the form.
             </p>
 
             <div class="contact-direct">
               <a href="mailto:talhaorakci356@gmail.com" class="contact-email-big">talhaorakci356@gmail.com</a>
-              <button type="button" class="copy-btn" data-copy-email="talhaorakci356@gmail.com">Copy</button>
+              <button type="button" class="copy-btn" data-copy-email="talhaorakci356@gmail.com" data-i18n="common.copy">Copy</button>
             </div>
 
             <div class="social-row">
               <a href="https://www.youtube.com/@talha3danimation443" target="_blank" rel="noopener noreferrer" class="social-link">YouTube &nearr;</a>
               <a href="https://www.linkedin.com/in/talha-orakci/" target="_blank" rel="noopener noreferrer" class="social-link">LinkedIn &nearr;</a>
               <a href="https://www.instagram.com/talaowc/" target="_blank" rel="noopener noreferrer" class="social-link">Instagram &nearr;</a>
-              <a href="cv/Talha_Orakci_3D_Animator_CV_EN_Final.pdf" target="_blank" rel="noopener noreferrer" class="social-link">CV PDF &nearr;</a>
+              <a href="cv/Talha_Orakci_3D_Animator_CV_EN_Final.pdf" target="_blank" rel="noopener noreferrer" class="social-link" data-cv-link data-i18n="contact.cvPdf">CV PDF &nearr;</a>
             </div>
           </div>
 
@@ -756,21 +781,21 @@
 
               <div class="form-row">
                 <div class="form-group">
-                  <label for="contact-name" class="form-label">Name</label>
-                  <input id="contact-name" name="name" type="text" class="form-input" autocomplete="name" placeholder="Your name">
+                  <label for="contact-name" class="form-label" data-i18n="form.nameLabel">Name</label>
+                  <input id="contact-name" name="name" type="text" class="form-input" autocomplete="name" placeholder="Your name" data-i18n-placeholder="form.namePlaceholder">
                 </div>
                 <div class="form-group">
-                  <label for="contact-email" class="form-label">Email *</label>
-                  <input id="contact-email" name="email" type="email" class="form-input" required autocomplete="email" placeholder="you@studio.com">
+                  <label for="contact-email" class="form-label" data-i18n="form.emailLabel">Email *</label>
+                  <input id="contact-email" name="email" type="email" class="form-input" required autocomplete="email" placeholder="you@studio.com" data-i18n-placeholder="form.emailPlaceholder">
                 </div>
               </div>
 
               <div class="form-group">
-                <label for="contact-message" class="form-label">Message *</label>
-                <textarea id="contact-message" name="message" class="form-input" required placeholder="Role, timeline, or rigging/animation scope..."></textarea>
+                <label for="contact-message" class="form-label" data-i18n="form.msgLabel">Message *</label>
+                <textarea id="contact-message" name="message" class="form-input" required placeholder="Role, timeline, or rigging/animation scope..." data-i18n-placeholder="form.msgPlaceholder"></textarea>
               </div>
 
-              <button type="submit" class="submit-btn">Send Message</button>
+              <button type="submit" class="submit-btn" data-i18n="form.submit">Send Message</button>
               <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
             </form>
           </div>
@@ -786,8 +811,8 @@
         <a href="https://www.youtube.com/@talha3danimation443" target="_blank" rel="noopener noreferrer" class="footer-link">YouTube</a>
         <a href="https://www.linkedin.com/in/talha-orakci/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
         <a href="https://www.instagram.com/talaowc/" target="_blank" rel="noopener noreferrer" class="footer-link">Instagram</a>
-        <a href="mailto:talhaorakci356@gmail.com" class="footer-link">Email</a>
-        <a href="cv/Talha_Orakci_3D_Animator_CV_EN_Final.pdf" target="_blank" rel="noopener noreferrer" class="footer-link">CV</a>
+        <a href="mailto:talhaorakci356@gmail.com" class="footer-link" data-i18n="footer.email">Email</a>
+        <a href="cv/Talha_Orakci_3D_Animator_CV_EN_Final.pdf" target="_blank" rel="noopener noreferrer" class="footer-link" data-cv-link data-i18n="footer.cv">CV</a>
       </div>
     </div>
   </footer>
@@ -800,8 +825,8 @@
           <p id="theater-modal-note" class="modal-note"></p>
         </div>
         <div class="modal-tools">
-          <a id="theater-modal-yt" href="#" target="_blank" rel="noopener noreferrer" class="modal-yt">Open on YouTube &nearr;</a>
-          <button type="button" class="modal-close" data-modal-close aria-label="Close video">&times;</button>
+          <a id="theater-modal-yt" href="#" target="_blank" rel="noopener noreferrer" class="modal-yt" data-i18n="modal.openYt">Open on YouTube &nearr;</a>
+          <button type="button" class="modal-close" data-modal-close aria-label="Close video" data-i18n-aria="modal.closeAria">&times;</button>
         </div>
       </div>
       <div class="modal-video">
